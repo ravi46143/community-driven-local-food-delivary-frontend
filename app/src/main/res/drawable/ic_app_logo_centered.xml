@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The app_logo.png has empty space at the bottom, making it appear too high.
+         Adding top padding shifts it down to the center. -->
+    <item
+        android:drawable="@drawable/app_logo"
+        android:top="20dp"
+        android:bottom="-20dp"
+        android:left="0dp"
+        android:right="0dp" />
+</layer-list>

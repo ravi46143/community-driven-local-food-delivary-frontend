@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_bottom_sheet"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Handle -->
+        <View
+            android:layout_width="40dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="16dp"
+            android:background="#E0E0E0" />
+
+        <!-- Title -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:fontFamily="sans-serif-black"
+                android:text="Filter Meals"
+                android:textColor="@color/text_primary"
+                android:textSize="20sp" />
+
+            <ImageView
+                android:id="@+id/ivClose"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_alignParentEnd="true"
+                android:src="@drawable/ic_status_check"
+                app:tint="@color/text_secondary" />
+        </RelativeLayout>
+
+        <!-- Food Type -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Food Type"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <CheckBox
+                android:id="@+id/cbVeg"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_chip_unselected_premium"
+                android:button="@null"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="8dp"
+                android:text="✔ Veg Only"
+                android:textColor="@color/primary_green" />
+
+            <CheckBox
+                android:id="@+id/cbNonVeg"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_chip_unselected_premium"
+                android:button="@null"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="8dp"
+                android:text="○ Non-Veg"
+                android:textColor="@color/text_secondary" />
+
+            <CheckBox
+                android:id="@+id/cbEgg"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_chip_unselected_premium"
+                android:button="@null"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="8dp"
+                android:text="○ Eggitarian"
+                android:textColor="@color/text_secondary" />
+        </LinearLayout>
+
+        <!-- Cuisine -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Cuisine"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/cgCuisine"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            app:chipSpacingHorizontal="8dp"
+            app:chipSpacingVertical="4dp">
+
+            <com.google.android.material.chip.Chip
+                style="@style/Widget.MaterialComponents.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="South Indian"
+                app:chipBackgroundColor="@color/primary_green"
+                app:chipSurfaceColor="@color/white"
+                android:textColor="@color/white" />
+
+            <com.google.android.material.chip.Chip
+                style="@style/Widget.MaterialComponents.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Millet Specials" />
+
+            <com.google.android.material.chip.Chip
+                style="@style/Widget.MaterialComponents.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pure Veg" />
+
+            <com.google.android.material.chip.Chip
+                style="@style/Widget.MaterialComponents.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Spicy Specials" />
+
+            <com.google.android.material.chip.Chip
+                style="@style/Widget.MaterialComponents.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Fit &amp; Healthy" />
+        </com.google.android.material.chip.ChipGroup>
+
+        <!-- Price Range -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Price Range"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.slider.RangeSlider
+            android:id="@+id/rsPrice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:valueFrom="40"
+            android:valueTo="300"
+            app:values="@array/price_range_values"
+            app:thumbColor="@color/primary_green"
+            app:trackColorActive="@color/primary_green"
+            app:trackColorInactive="#E0E0E0" />
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="₹40"
+                android:textSize="12sp"
+                android:textColor="@color/text_secondary" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:text="₹300"
+                android:textSize="12sp"
+                android:textColor="@color/text_secondary" />
+        </RelativeLayout>
+
+        <!-- 2 Column Layout for small filters -->
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:columnCount="2">
+
+            <!-- Rating -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:orientation="vertical">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Rating"
+                    android:textStyle="bold"
+                    android:textSize="14sp" />
+                <RadioGroup
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp">
+                    <RadioButton android:text="4.5 ⭐ &amp; above" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" />
+                    <RadioButton android:text="4.0 ⭐ &amp; above" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" />
+                    <RadioButton android:text="3.5 ⭐ &amp; above" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" />
+                </RadioGroup>
+            </LinearLayout>
+
+            <!-- Delivery Time -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:orientation="vertical">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Delivery Time"
+                    android:textStyle="bold"
+                    android:textSize="14sp" />
+                <RadioGroup
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp">
+                    <RadioButton android:text="Under 20 mins" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" />
+                    <RadioButton android:text="Under 30 mins" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" />
+                    <RadioButton android:text="30-45 mins" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" />
+                </RadioGroup>
+            </LinearLayout>
+
+            <!-- Hygiene & Quality -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Hygiene &amp; Quality"
+                    android:textStyle="bold"
+                    android:textSize="14sp" />
+                <CheckBox android:text="Hygienic Certified" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" />
+                <CheckBox android:text="Low Oil" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" />
+                <CheckBox android:text="No Preservatives" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- Offers/Promos -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Special Offers"
+                    android:textStyle="bold"
+                    android:textSize="14sp" />
+                <CheckBox android:text="Low Cost Meals" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" />
+                <CheckBox android:text="Quick Bites" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" />
+                <CheckBox android:text="20% &amp; Above Discount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" />
+            </LinearLayout>
+        </GridLayout>
+
+        <!-- Action Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:layout_marginBottom="16dp"
+            android:orientation="horizontal"
+            android:weightSum="2">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnReset"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_chip_unselected_premium"
+                android:text="Reset"
+                android:textAllCaps="false"
+                android:textColor="@color/text_secondary"
+                android:textStyle="bold" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnApply"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_button_login"
+                android:backgroundTint="@color/primary_green"
+                android:text="Apply Filters"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

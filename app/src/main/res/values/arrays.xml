@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="price_range_values">
+        <item>40</item>
+        <item>200</item>
+    </array>
+</resources>

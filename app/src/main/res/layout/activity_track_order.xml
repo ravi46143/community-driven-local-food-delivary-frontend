@@ -1,0 +1,566 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FEFEFE">
+
+    <!-- Header Section -->
+    <View
+        android:id="@+id/vHeaderBg"
+        android:layout_width="match_parent"
+        android:layout_height="220dp"
+        android:background="@drawable/bg_track_header"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageButton
+        android:id="@+id/btnBack"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_card_unselected"
+        android:backgroundTint="#33FFFFFF"
+        android:padding="8dp"
+        android:src="@drawable/ic_nav_home"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="@color/white" />
+
+    <TextView
+        android:id="@+id/tvHeaderTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:fontFamily="sans-serif-black"
+        android:text="Track Your Order"
+        android:textColor="@color/white"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toBottomOf="@id/btnBack"
+        app:layout_constraintStart_toEndOf="@id/btnBack"
+        app:layout_constraintTop_toTopOf="@id/btnBack" />
+
+    <TextView
+        android:id="@+id/tvOrderId"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Order ID: #A45327"
+        android:textColor="#EEFFFFFF"
+        android:textSize="12sp"
+        app:layout_constraintStart_toStartOf="@id/tvHeaderTitle"
+        app:layout_constraintTop_toBottomOf="@id/tvHeaderTitle" />
+
+    <!-- Estimated Arrival Card -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cvArrival"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="24dp"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="4dp"
+        app:layout_constraintTop_toBottomOf="@id/tvOrderId">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp"
+            android:background="#99FF9800">
+
+            <View
+                android:id="@+id/vClockBg"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_card_unselected"
+                android:backgroundTint="#33FFFFFF"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_nav_home"
+                app:layout_constraintStart_toStartOf="@id/vClockBg"
+                app:layout_constraintEnd_toEndOf="@id/vClockBg"
+                app:layout_constraintTop_toTopOf="@id/vClockBg"
+                app:layout_constraintBottom_toBottomOf="@id/vClockBg"
+                app:tint="@color/white"/>
+
+            <TextView
+                android:id="@+id/tvArrivalLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="Estimated Arrival"
+                android:textColor="#CCFFFFFF"
+                android:textSize="11sp"
+                app:layout_constraintStart_toEndOf="@id/vClockBg"
+                app:layout_constraintTop_toTopOf="@id/vClockBg" />
+
+            <TextView
+                android:id="@+id/tvArrivalTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="12 min away"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="@id/tvArrivalLabel"
+                app:layout_constraintTop_toBottomOf="@id/tvArrivalLabel" />
+
+            <TextView
+                android:id="@+id/tvStatusBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_role_banner"
+                android:backgroundTint="#33000000"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="4dp"
+                android:text="Preparing"
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Scrollable Content -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/vHeaderBg">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="24dp">
+
+            <!-- Fake Map Section -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:background="#F0F4C3">
+                
+                <ImageView
+                    android:id="@+id/ivKitchenMarker"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="32dp"
+                    android:layout_marginTop="32dp"
+                    android:background="@drawable/bg_circle_green"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_nav_home"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:tint="@color/white" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_role_banner"
+                    android:backgroundTint="#4CAF50"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="2dp"
+                    android:text="Kitchen"
+                    android:textColor="@color/white"
+                    android:textSize="8sp"
+                    app:layout_constraintEnd_toEndOf="@id/ivKitchenMarker"
+                    app:layout_constraintStart_toStartOf="@id/ivKitchenMarker"
+                    app:layout_constraintTop_toBottomOf="@id/ivKitchenMarker" />
+
+                <ImageView
+                    android:id="@+id/ivUserMarker"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginEnd="32dp"
+                    android:layout_marginBottom="32dp"
+                    android:background="@drawable/bg_circle_red"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_user_profile"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:tint="@color/white" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_role_banner"
+                    android:backgroundTint="#F44336"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="2dp"
+                    android:text="You"
+                    android:textColor="@color/white"
+                    android:textSize="8sp"
+                    app:layout_constraintEnd_toEndOf="@id/ivUserMarker"
+                    app:layout_constraintStart_toStartOf="@id/ivUserMarker"
+                    app:layout_constraintTop_toBottomOf="@id/ivUserMarker" />
+
+                <View
+                    android:id="@+id/vLiveTrackingBadge"
+                    android:layout_width="200dp"
+                    android:layout_height="32dp"
+                    android:background="@drawable/bg_card_white"
+                    android:paddingHorizontal="16dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvMapBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:elevation="5dp"
+                    android:text="Approx. 500m away"
+                    android:textColor="@color/text_primary"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="@id/vLiveTrackingBadge"
+                    app:layout_constraintEnd_toEndOf="@id/vLiveTrackingBadge"
+                    app:layout_constraintStart_toStartOf="@id/vLiveTrackingBadge"
+                    app:layout_constraintTop_toTopOf="@id/vLiveTrackingBadge" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Order Status Timeline -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="-20dp"
+                android:layout_marginHorizontal="16dp"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:id="@+id/llStatusContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="20dp"
+                        android:drawableStart="@drawable/ic_nav_home"
+                        android:drawablePadding="8dp"
+                        android:drawableTint="#F48F2A"
+                        android:fontFamily="sans-serif-black"
+                        android:text="Order Status"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp" />
+
+                    <!-- Steps -->
+                    <!-- Step 1: Confirmed -->
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <View android:id="@+id/vLine1" android:layout_width="2dp" android:layout_height="40dp" android:layout_marginStart="14dp" android:layout_marginTop="28dp" android:background="#4CAF50"/>
+                        <ImageView android:id="@+id/ivStep1" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/ic_status_check" android:background="@drawable/bg_circle_green" android:padding="6dp"/>
+                        <TextView android:id="@+id/tvStep1Title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_toEndOf="@id/ivStep1" android:text="Order Confirmed" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/tvStep1Title" android:layout_alignStart="@id/tvStep1Title" android:text="Your order has been placed successfully" android:textColor="@color/text_secondary" android:textSize="11sp"/>
+                        <TextView android:id="@+id/tvStep1Time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="2:30 PM" android:textColor="@color/text_secondary" android:textSize="10sp"/>
+                    </RelativeLayout>
+
+                    <!-- Step 2: Preparing -->
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+                        <View android:id="@+id/vLine2" android:layout_width="2dp" android:layout_height="40dp" android:layout_marginStart="14dp" android:layout_marginTop="28dp" android:background="#EEEEEE"/>
+                        <ImageView android:id="@+id/ivStep2" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/ic_status_check" android:background="@drawable/bg_circle_green" android:padding="6dp" app:tint="@color/white"/>
+                        <TextView android:id="@+id/tvStep2Title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_toEndOf="@id/ivStep2" android:text="Cook is Preparing" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold"/>
+                        <TextView android:id="@+id/tvCookNameInfo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/tvStep2Title" android:layout_alignStart="@id/tvStep2Title" android:text="Your meal is being cooked with love" android:textColor="@color/text_secondary" android:textSize="11sp"/>
+                        <TextView android:id="@+id/tvStep2Time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="2:35 PM" android:textColor="@color/text_secondary" android:textSize="10sp"/>
+                    </RelativeLayout>
+
+                    <!-- Step 3: Out for Delivery -->
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+                        <View android:id="@+id/vLine3" android:layout_width="2dp" android:layout_height="40dp" android:layout_marginStart="14dp" android:layout_marginTop="28dp" android:background="#EEEEEE"/>
+                        <ImageView android:id="@+id/ivStep3" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/ic_status_way" android:background="@drawable/bg_card_unselected" android:backgroundTint="#F5F5F5" android:padding="6dp" app:tint="#BDBDBD"/>
+                        <TextView android:id="@+id/tvStep3Title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_toEndOf="@id/ivStep3" android:text="Out for Delivery" android:textColor="#BDBDBD" android:textSize="14sp" android:textStyle="bold"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/tvStep3Title" android:layout_alignStart="@id/tvStep3Title" android:text="Home cook heading to your address" android:textColor="#E0E0E0" android:textSize="11sp"/>
+                    </RelativeLayout>
+
+                    <!-- Step 4: Delivered -->
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+                        <ImageView android:id="@+id/ivStep4" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/ic_status_box" android:background="@drawable/bg_card_unselected" android:backgroundTint="#F5F5F5" android:padding="6dp" app:tint="#BDBDBD"/>
+                        <TextView android:id="@+id/tvStep4Title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_toEndOf="@id/ivStep4" android:text="Delivered" android:textColor="#BDBDBD" android:textSize="14sp" android:textStyle="bold"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/tvStep4Title" android:layout_alignStart="@id/tvStep4Title" android:text="Enjoy your home-cooked meal!" android:textColor="#E0E0E0" android:textSize="11sp"/>
+                    </RelativeLayout>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Delivery Info Section -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginHorizontal="16dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="12dp">
+                        
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:drawableStart="@drawable/ic_status_way"
+                            android:drawablePadding="8dp"
+                            android:drawableTint="#F48F2A"
+                            android:text="Home Cook Details"
+                            android:textColor="@color/text_primary"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_role_banner"
+                            android:backgroundTint="#E8F5E9"
+                            android:paddingHorizontal="8dp"
+                            android:paddingVertical="2dp"
+                            android:text="🛡 VERIFIED"
+                            android:textColor="#4CAF50"
+                            android:textSize="8sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.imageview.ShapeableImageView
+                            android:id="@+id/ivPartnerImage"
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/ic_nav_profile"
+                            app:shapeAppearanceOverlay="@style/CircleAppearance" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvPartnerName"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Anita's Kitchen"
+                                android:textColor="@color/text_primary"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical">
+                                <ImageView android:layout_width="10dp" android:layout_height="10dp" android:src="@drawable/ic_star" android:tint="#FFB300"/>
+                                <TextView android:id="@+id/tvPartnerRating" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="4.8" android:textColor="@color/text_primary" android:textSize="10sp" android:textStyle="bold"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="• Professional Cook" android:textColor="@color/text_secondary" android:textSize="10sp"/>
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/tvVehicleInfo"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Self Delivery by Home Cook"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:background="#F9F9F9"
+                        android:padding="12dp">
+
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="KITCHEN LOCATION" android:textSize="8sp" android:textColor="@color/text_secondary"/>
+                            <TextView android:id="@+id/tvCurrentLocation" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Fetching..." android:textColor="@color/text_primary" android:textSize="10sp" android:textStyle="bold"/>
+                        </LinearLayout>
+
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="LIVE DISTANCE" android:textSize="8sp" android:textColor="@color/text_secondary"/>
+                            <TextView android:id="@+id/tvDistance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="&lt; 1 km" android:textColor="@color/text_primary" android:textSize="10sp" android:textStyle="bold"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnCallPartner"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/bg_button_login"
+                        android:backgroundTint="#F48F2A"
+                        android:text="Call Cook"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textStyle="bold"
+                        android:drawableStart="@drawable/ic_phone"
+                        android:paddingStart="20dp"
+                        android:drawableTint="@color/white"
+                        android:drawablePadding="-20dp"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Order Items Section -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginHorizontal="16dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:drawableStart="@drawable/ic_nav_home"
+                        android:drawablePadding="8dp"
+                        android:drawableTint="#F48F2A"
+                        android:text="Order Summary"
+                        android:textColor="@color/text_primary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/llOrderItemsContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginVertical="12dp"
+                        android:background="#EEEEEE" />
+
+                    <!-- Billing Breakdown -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+                        
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:orientation="horizontal">
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Item Total" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                            <TextView android:id="@+id/tvItemTotal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹0" android:textColor="@color/text_primary" android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:orientation="horizontal">
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Delivery Fee" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                            <TextView android:id="@+id/tvDeliveryFee" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹30" android:textColor="@color/text_primary" android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="12dp"
+                            android:orientation="horizontal">
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Platform Fee" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                            <TextView android:id="@+id/tvPlatformFee" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹21" android:textColor="@color/text_primary" android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1px"
+                            android:background="#DDDDDD"
+                            android:layout_marginBottom="12dp"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Total Paid"
+                                android:textColor="@color/text_primary"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+                            <TextView
+                                android:id="@+id/tvTotalAmount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="₹0"
+                                android:textColor="#F48F2A"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvPaymentStatusDetail"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Paid via Razorpay"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="10sp" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginVertical="16dp"
+                        android:background="#EEEEEE" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:text="Delivery Address"
+                        android:textColor="@color/text_primary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvDeliveryAddressFull"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Fetching address..."
+                        android:textColor="@color/text_secondary"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

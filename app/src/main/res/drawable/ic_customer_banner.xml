@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Body/Shirt -->
+    <path
+        android:fillColor="#E14B4B"
+        android:pathData="M30,120 L90,120 C90,100 85,80 70,70 L50,70 C35,80 30,100 30,120 Z" />
+    <!-- Face -->
+    <path
+        android:fillColor="#FFDBAC"
+        android:pathData="M45,70 L75,70 C85,70 85,30 60,30 C35,30 35,70 45,70 Z" />
+    <!-- Hair -->
+    <path
+        android:fillColor="#2D2D2D"
+        android:pathData="M35,60 C30,40 40,20 60,20 C80,20 90,40 85,70 L75,30 L45,30 Z" />
+    <!-- Phone -->
+    <path
+        android:fillColor="#333333"
+        android:pathData="M80,60 L100,60 C102,60 102,90 100,90 L80,90 C78,90 78,60 80,60 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M82,62 L98,62 L98,88 L82,88 Z" />
+</vector>

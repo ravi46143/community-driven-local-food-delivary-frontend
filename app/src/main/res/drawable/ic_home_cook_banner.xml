@@ -1,0 +1,30 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Body/Shirt -->
+    <path
+        android:fillColor="#F39C12"
+        android:pathData="M30,120 L90,120 C90,100 85,80 70,70 L50,70 C35,80 30,100 30,120 Z" />
+    <!-- Apron -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M45,75 L75,75 L75,120 L45,120 Z" />
+    <!-- Face -->
+    <path
+        android:fillColor="#FFDBAC"
+        android:pathData="M45,70 L75,70 C85,70 85,30 60,30 C35,30 35,70 45,70 Z" />
+    <!-- Spoon Handle -->
+    <path
+        android:fillColor="#D35400"
+        android:pathData="M20,70 L25,70 L25,100 L20,100 Z" />
+    <!-- Spoon Head -->
+    <path
+        android:fillColor="#D35400"
+        android:pathData="M15,60 C15,50 30,50 30,60 C30,70 15,70 15,60 Z" />
+    <!-- Chef Hat -->
+    <path
+        android:fillColor="#2D2D2D"
+        android:pathData="M45,30 C45,15 75,15 75,30 L75,40 L45,40 Z" />
+</vector>
